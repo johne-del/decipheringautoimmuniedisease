@@ -17,39 +17,57 @@
     <meta property="og:title" content="Contact Us | Deciphering Autoimmune">
     <meta property="og:description" content="Get in touch with Deciphering Autoimmune with questions or feedback about the site.">
     <meta property="og:image" content="https://www.decipheringautoimmune.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Deciphering Autoimmune: a plain-English guide to autoimmune conditions">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Contact Us | Deciphering Autoimmune">
     <meta name="twitter:description" content="Get in touch with Deciphering Autoimmune with questions or feedback about the site.">
     <meta name="twitter:image" content="https://www.decipheringautoimmune.com/og-image.png">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2" defer></script>
+    <script src="enhanced-search.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- Header -->
     <header>
         <div class="container header-container">
             <div class="logo">
-                <a href="index.html" class="logo-link">
+                <a href="/" class="logo-link">
                     <p class="site-name">deciphering <span>autoimmune</span></p>
                 </a>
             </div>
             <div class="search-container">
-                <input type="text" class="search-bar" placeholder="Search for an autoimmune disease...">
-                <button class="search-btn" aria-label="Search"><i class="fas fa-search"></i></button>
-                <div class="suggestions-dropdown"></div>
+                <label for="search-input" class="sr-only">Search conditions, symptoms, or categories</label>
+                <input type="text" id="search-input" class="search-bar"
+                    placeholder="Search conditions, symptoms, or categories…" role="combobox" aria-autocomplete="list"
+                    aria-expanded="false" aria-controls="search-suggestions" autocomplete="off">
+                <button class="search-clear" aria-label="Clear search" style="display: none;">
+                    <i class="fas fa-times"></i>
+                </button>
+                <button class="search-btn" aria-label="Search">
+                    <i class="fas fa-search"></i>
+                </button>
+                <div id="search-suggestions" class="search-dropdown" role="listbox" hidden></div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="conditions.html">Conditions</a></li>
-                <li><a href="resources.html">Resources</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html" class="active">Contact</a></li>
+            <ul class="nav-links" id="primary-nav" role="navigation" aria-label="Main">
+                <li><a href="/">Home</a></li>
+                <li><a href="/conditions">Conditions</a></li>
+                <li><a href="/resources">Resources</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact" class="active">Contact</a></li>
             </ul>
             <!-- Theme Switch -->
             <div class="theme-switch-wrapper">
@@ -81,13 +99,16 @@
                     </div>
                 </label>
             </div>
+            <div class="hamburger" role="button" tabindex="0" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="container">
+    <main id="main" class="container">
         <div class="back-link-container contact-actions">
-            <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
         </div>
 
         <section class="about-section">
@@ -119,32 +140,32 @@
                 <div class="footer-column">
                     <h3>Conditions</h3>
                     <ul class="footer-links">
-                        <li><a href="conditions.html?q=Rheumatoid%20Arthritis">Rheumatoid Arthritis</a></li>
-                        <li><a href="conditions.html?q=Lupus">Lupus</a></li>
-                        <li><a href="conditions.html?q=Multiple%20Sclerosis">Multiple Sclerosis</a></li>
-                        <li><a href="conditions.html?q=Crohn">Crohn's Disease</a></li>
-                        <li><a href="conditions.html?q=Psoriasis">Psoriasis</a></li>
-                        <li><a href="conditions.html">All conditions</a></li>
+                        <li><a href="/conditions?q=Rheumatoid%20Arthritis">Rheumatoid Arthritis</a></li>
+                        <li><a href="/conditions?q=Lupus">Lupus</a></li>
+                        <li><a href="/conditions?q=Multiple%20Sclerosis">Multiple Sclerosis</a></li>
+                        <li><a href="/conditions?q=Crohn">Crohn's Disease</a></li>
+                        <li><a href="/conditions?q=Psoriasis">Psoriasis</a></li>
+                        <li><a href="/conditions">All conditions</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Resources</h3>
                     <ul class="footer-links">
-                        <li><a href="symptoms-guide.html">Symptoms Guide</a></li>
-                        <li><a href="glossary.html">Glossary</a></li>
-                        <li><a href="resources.html#patient-advocacy">Patient Advocacy</a></li>
-                        <li><a href="resources.html#financial-aid">Financial Aid</a></li>
-                        <li><a href="resources.html#mental-health">Mental Health</a></li>
-                        <li><a href="resources.html#clinical-trials">Clinical Trials</a></li>
+                        <li><a href="/symptoms-guide">Symptoms Guide</a></li>
+                        <li><a href="/glossary">Glossary</a></li>
+                        <li><a href="/resources#patient-advocacy">Patient Advocacy</a></li>
+                        <li><a href="/resources#financial-aid">Financial Aid</a></li>
+                        <li><a href="/resources#mental-health">Mental Health</a></li>
+                        <li><a href="/resources#clinical-trials">Clinical Trials</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>About Us</h3>
                     <ul class="footer-links">
-                        <li><a href="about.html">Our Mission</a></li>
-                        <li><a href="editorial-policy.html">Editorial Policy</a></li>
-                        <li><a href="about.html#disclaimer">Medical Disclaimer</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="/about">Our Mission</a></li>
+                        <li><a href="/editorial-policy">Editorial Policy</a></li>
+                        <li><a href="/about#disclaimer">Medical Disclaimer</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
@@ -162,7 +183,7 @@
     </button>
 
     <!-- Back to Top Button -->
-    <button id="back-to-top" class="back-to-top" aria-label="Back to Top">
+    <button id="scroll-top" type="button" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
 

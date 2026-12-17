@@ -2,42 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.decipheringautoimmune.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/conditions</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/resources</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/about</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/contact</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/symptoms-guide</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/glossary</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.decipheringautoimmune.com/editorial-policy</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

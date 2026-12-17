@@ -2074,3 +2074,32 @@ header {
 .guide-list li {
     margin-bottom: 0.35rem;
 }
+
+/* ---- Accessibility additions (no visual change for mouse users) ---- */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 10000;
+    padding: 0.75rem 1rem;
+    background: var(--gasoline-green);
+    color: #fff;
+    border-radius: 0 0 8px 0;
+    text-decoration: none;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+.theme-switch__checkbox:focus-visible + .theme-switch__container {
+    outline: 3px solid var(--gasoline-green-light);
+    outline-offset: 2px;
+}
+
+main:focus {
+    outline: none;
+}

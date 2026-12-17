@@ -1067,6 +1067,39 @@ const diseases = [
     }
 ];
 
+// ---------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------
+function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// localStorage can throw (private mode, blocked storage) so never touch it directly
+const safeStorage = {
+    get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* ignore */ } },
+    remove(key) { try { localStorage.removeItem(key); } catch (e) { /* ignore */ }}
+};
+
+// Names used in "related conditions" that differ from the entry names above
+const RELATED_ALIASES = {
+    'Lupus': 'Systemic Lupus Erythematosus (Lupus)',
+    'Systemic Lupus Erythematosus': 'Systemic Lupus Erythematosus (Lupus)',
+    'CIDP': 'Chronic Inflammatory Demyelinating Polyneuropathy (CIDP)',
+    'Neuromyelitis Optica': 'Neuromyelitis Optica (NMO)',
+    'Vasculitis': 'Vasculitis (General)',
+    "Takayasu's Arteritis": 'Takayasu Arteritis',
+    'Pemphigoid': 'Bullous Pemphigoid'
+};
+
+// Returns the real condition name for a related-condition label, or null if we have no page for it yet
+function resolveConditionName(name) {
+    if (diseases.some(d => d.name === name)) return name;
+    const alias = RELATED_ALIASES[name];
+    if (alias && diseases.some(d => d.name === alias)) return alias;
+    return null;
+}
+
 // DOM Elements
 const grid = document.getElementById('condition-grid');
 const searchInputs = document.querySelectorAll('.search-bar, .hero-search input');
@@ -1086,6 +1119,11 @@ function renderSymptomTags() {
         const tag = document.createElement('span');
         tag.className = 'symptom-tag';
         tag.textContent = symptom;
+        tag.setAttribute('role', 'button');
+        tag.tabIndex = 0;
+        tag.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tag.click(); }
+        });
         tag.addEventListener('click', () => {
             // Toggle active state
             document.querySelectorAll('.symptom-tag').forEach(t => t.classList.remove('active'));
@@ -1106,8 +1144,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const navLinks = document.querySelector('.nav-links');
 
     if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
+        const toggleMenu = () => {
             navLinks.classList.toggle('active');
+            hamburger.setAttribute('aria-expanded', navLinks.classList.contains('active') ? 'true' : 'false');
+            hamburger.setAttribute('aria-label', navLinks.classList.contains('active') ? 'Close menu' : 'Open menu');
 
             // Toggle icon between bars and times
             const icon = hamburger.querySelector('i');
@@ -1118,15 +1158,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 icon.classList.remove('fa-times');
                 icon.classList.add('fa-bars');
             }
+        };
+        hamburger.addEventListener('click', toggleMenu);
+        hamburger.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleMenu();
+            }
         });
     }
 });
 
 // Highlight Helper
 function highlightText(text, query) {
-    if (!query) return text;
-    const regex = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-    return text.replace(regex, '<mark class="highlight">$1</mark>');
+    const safeText = escapeHtml(text);
+    if (!query) return safeText;
+    const safeQuery = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${safeQuery})`, 'gi');
+    return safeText.replace(regex, '<mark class="highlight">$1</mark>');
 }
 
 // Initial Render
@@ -1156,19 +1205,20 @@ function renderCards(data, highlightQuery = '') {
         const nameHtml = highlightText(disease.name, highlightQuery);
         const summaryHtml = highlightText(disease.summary, highlightQuery);
 
+        const isLiked = safeStorage.get(`liked_${disease.name}`) ? true : false;
         card.innerHTML = `
             <div class="condition-image">
-                <i class="fas ${disease.icon || 'fa-disease'} fa-3x"></i>
+                <i class="fas ${escapeHtml(disease.icon || 'fa-disease')} fa-3x"></i>
             </div>
             <div class="condition-content">
                 <h3>${nameHtml}</h3>
                 <p>${summaryHtml}</p>
                 <div class="card-actions">
-                    <a href="javascript:void(0)" class="read-more" onclick="openModal('${disease.name}')">
+                    <a href="#" class="read-more" data-condition="${escapeHtml(disease.name)}">
                         Learn More <i class="fas fa-arrow-right"></i>
                     </a>
-                    <button class="card-like-btn" onclick="toggleLike('${disease.name}', this)" aria-label="Like this condition" aria-pressed="${localStorage.getItem(`liked_${disease.name}`) ? 'true' : 'false'}">
-                        <svg class="heart-icon icon-circle${localStorage.getItem(`liked_${disease.name}`) ? ' liked' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <button type="button" class="card-like-btn" data-like="${escapeHtml(disease.name)}" aria-label="Like ${escapeHtml(disease.name)}" aria-pressed="${isLiked ? 'true' : 'false'}">
+                        <svg class="heart-icon icon-circle${isLiked ? ' liked' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"></circle>
                             <path d="M12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0c-1.758 1.758-1.758 4.606 0 6.364L12 20.364l7.682-7.682a4.5 4.5 0 000-6.364c-1.758-1.758-4.606-1.758-6.364 0L12 7.636z" transform="scale(0.6) translate(8, 8)"></path>
                         </svg>
@@ -1221,9 +1271,13 @@ function performSearch(query) {
 }
 
 // Modal Logic
+let lastFocusedElement = null;
+
 function openModal(diseaseName) {
-    const disease = diseases.find(d => d.name === diseaseName);
+    const resolved = resolveConditionName(diseaseName);
+    const disease = resolved && diseases.find(d => d.name === resolved);
     if (!disease) return;
+    if (!modal.classList.contains('active')) lastFocusedElement = document.activeElement;
 
     if (!modal) return;
 
@@ -1245,7 +1299,14 @@ function openModal(diseaseName) {
     // New helper for related links (clickable)
     const populateRelated = (elementId, items) => {
         const el = document.getElementById(elementId);
-        if (el) el.innerHTML = items ? items.map(item => `<li><a href="#" onclick="openModal('${item}')" style="color:var(--gasoline-green); text-decoration: underline;">${item}</a></li>`).join('') : '';
+        if (!el) return;
+        el.innerHTML = items ? items.map(item => {
+            const target = resolveConditionName(item);
+            // Only link to conditions that exist on this site; otherwise show plain text
+            return target
+                ? `<li><a href="#" data-condition="${escapeHtml(target)}" style="color:var(--gasoline-green); text-decoration: underline;">${escapeHtml(item)}</a></li>`
+                : `<li>${escapeHtml(item)}</li>`;
+        }).join('') : '';
     };
 
     populateList('modal-symptoms', disease.symptoms);
@@ -1255,12 +1316,20 @@ function openModal(diseaseName) {
     // Show Modal
     modal.classList.add('active');
     document.body.style.overflow = 'hidden'; // Prevent scrolling bg
+    const body = modal.querySelector('.modal-body');
+    if (body) body.scrollTop = 0;
+    // Wait a tick so the overlay is visible before moving focus into it
+    setTimeout(() => { if (modalClose) modalClose.focus(); }, 60);
 }
 
 function closeModal() {
     if (modal) {
         modal.classList.remove('active');
         document.body.style.overflow = '';
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+        }
+        lastFocusedElement = null;
     }
 }
 
@@ -1271,6 +1340,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     searchInputs.forEach(input => {
         input.addEventListener('input', (e) => {
+            if (!grid) return; // no results grid on this page; the search dropdown handles suggestions
             const query = e.target.value.trim();
             performSearch(query); // Never scroll on typing
 
@@ -1290,10 +1360,37 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Escape key to close
+    // Escape key to close, Tab stays inside the open modal
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal && modal.classList.contains('active')) {
+        if (!modal || !modal.classList.contains('active')) return;
+        if (e.key === 'Escape') {
             closeModal();
+        } else if (e.key === 'Tab') {
+            const focusable = modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    // Delegated clicks for "Learn More", related links and like buttons (no inline handlers)
+    document.addEventListener('click', (e) => {
+        const conditionLink = e.target.closest('[data-condition]');
+        if (conditionLink) {
+            e.preventDefault();
+            openModal(conditionLink.dataset.condition);
+            return;
+        }
+        const likeBtn = e.target.closest('[data-like]');
+        if (likeBtn) {
+            toggleLike(likeBtn.dataset.like, likeBtn);
         }
     });
 
@@ -1334,6 +1431,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Category card click handlers
     categoryCards.forEach(card => {
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+        });
         card.addEventListener('click', function () {
             const category = this.querySelector('h3').textContent;
             searchInputs.forEach(input => input.value = category);
@@ -1344,7 +1446,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Theme Toggle Logic
     const toggle = document.getElementById('theme-toggle');
-    const storedTheme = localStorage.getItem('theme');
+    const storedTheme = safeStorage.get('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
     // Set initial state
@@ -1358,16 +1460,16 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle.addEventListener('change', (e) => {
             if (e.target.checked) {
                 document.documentElement.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
+                safeStorage.set('theme', 'dark');
             } else {
                 document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
+                safeStorage.set('theme', 'light');
             }
         });
     }
 });
 
-// Expose openModal to global scope for the inline onclick handler
+// Expose to global scope (used by enhanced-search.js)
 window.openModal = openModal;
 window.toggleLike = toggleLike;
 
@@ -1379,11 +1481,11 @@ function toggleLike(conditionName, buttonElement) {
     if (isLiked) {
         svg.classList.remove('liked');
         buttonElement.setAttribute('aria-pressed', 'false');
-        localStorage.removeItem(`liked_${conditionName}`);
+        safeStorage.remove(`liked_${conditionName}`);
     } else {
         svg.classList.add('liked');
         buttonElement.setAttribute('aria-pressed', 'true');
-        localStorage.setItem(`liked_${conditionName}`, 'true');
+        safeStorage.set(`liked_${conditionName}`, 'true');
     }
 }
 

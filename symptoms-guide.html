@@ -17,27 +17,35 @@
     <meta property="og:title" content="Symptoms Guide: Autoimmune Symptoms by Body System | Deciphering Autoimmune">
     <meta property="og:description" content="Symptoms of 37 autoimmune conditions, grouped by body system, with links to each condition&#x27;s full explanation.">
     <meta property="og:image" content="https://www.decipheringautoimmune.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Deciphering Autoimmune: a plain-English guide to autoimmune conditions">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Symptoms Guide: Autoimmune Symptoms by Body System | Deciphering Autoimmune">
     <meta name="twitter:description" content="Symptoms of 37 autoimmune conditions, grouped by body system, with links to each condition&#x27;s full explanation.">
     <meta name="twitter:image" content="https://www.decipheringautoimmune.com/og-image.png">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.setAttribute("data-theme","dark")}}catch(e){}</script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2" defer></script>
     <script src="enhanced-search.js" defer></script>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- Header -->
     <header>
         <div class="container header-container">
             <div class="logo">
-                <a href="index.html" style="text-decoration: none; display: flex; align-items: center;">
+                <a href="/" style="text-decoration: none; display: flex; align-items: center;">
                     <p class="site-name">deciphering <span>autoimmune</span></p>
                 </a>
             </div>
@@ -54,11 +62,11 @@
                 </button>
                 <div id="search-suggestions" class="search-dropdown" role="listbox" hidden></div>
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="conditions.html">Conditions</a></li>
-                <li><a href="resources.html">Resources</a></li>
-                <li><a href="about.html" style="color: var(--gasoline-green);">About</a></li>
+            <ul class="nav-links" id="primary-nav" role="navigation" aria-label="Main">
+                <li><a href="/">Home</a></li>
+                <li><a href="/conditions">Conditions</a></li>
+                <li><a href="/resources">Resources</a></li>
+                <li><a href="/about" style="color: var(--gasoline-green);">About</a></li>
             </ul>
             <!-- Theme Switch -->
             <div style="width: 70px; height: 30px; margin-left: 1rem;">
@@ -92,6 +100,8 @@
             </div>
         </div>
     </header>
+
+    <main id="main">
 
     <!-- Hero Section -->
     <section class="hero" id="home">
@@ -133,28 +143,28 @@
             <div class="about-section-block symptom-group">
                 <h2 id="musculoskeletal">Musculoskeletal</h2>
                 <p>Joints, bones and muscles.</p>
-                <h3 class="guide-condition"><a href="conditions.html?q=Rheumatoid%20Arthritis">Rheumatoid Arthritis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Rheumatoid%20Arthritis">Rheumatoid Arthritis</a></h3>
                 <ul class="guide-list">
                     <li>Tender, warm, swollen joints</li>
                     <li>Joint stiffness that is usually worse in the mornings and after inactivity</li>
                     <li>Fatigue, fever and loss of appetite</li>
                     <li>Issues affecting smaller joints first (fingers, toes)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Ankylosing%20Spondylitis">Ankylosing Spondylitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Ankylosing%20Spondylitis">Ankylosing Spondylitis</a></h3>
                 <ul class="guide-list">
                     <li>Pain and stiffness in the lower back and hips</li>
                     <li>Pain that worsens after inactivity and improves with movement</li>
                     <li>Neck pain and fatigue</li>
                     <li>Difficulty taking deep breaths if ribs are involved</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Psoriatic%20Arthritis">Psoriatic Arthritis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Psoriatic%20Arthritis">Psoriatic Arthritis</a></h3>
                 <ul class="guide-list">
                     <li>Swollen fingers and toes (dactylitis)</li>
                     <li>Foot pain, especially at the heel or sole</li>
                     <li>Lower back pain</li>
                     <li>Nail changes (pitting or separation)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Systemic%20Lupus%20Erythematosus%20%28Lupus%29">Systemic Lupus Erythematosus (Lupus)</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Systemic%20Lupus%20Erythematosus%20%28Lupus%29">Systemic Lupus Erythematosus (Lupus)</a></h3>
                 <ul class="guide-list">
                     <li>Fatigue</li>
                     <li>Joint pain, stiffness and swelling</li>
@@ -162,7 +172,7 @@
                     <li>Skin lesions that appear or worsen with sun exposure</li>
                     <li>Fingers turning white or blue when cold (Raynaud&#x27;s phenomenon)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Sj%C3%B6gren%E2%80%99s%20Syndrome">Sjögren’s Syndrome</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Sj%C3%B6gren%E2%80%99s%20Syndrome">Sjögren’s Syndrome</a></h3>
                 <ul class="guide-list">
                     <li>Dry eyes (feeling like sand is in them)</li>
                     <li>Dry mouth (cottonmouth)</li>
@@ -170,14 +180,14 @@
                     <li>Swollen salivary glands</li>
                     <li>Prolonged fatigue</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Polymyositis">Polymyositis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Polymyositis">Polymyositis</a></h3>
                 <ul class="guide-list">
                     <li>Muscle weakness (shoulders, hips, thighs)</li>
                     <li>Fatigue</li>
                     <li>Difficulty swallowing</li>
                     <li>Pain in joints</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Dermatomyositis">Dermatomyositis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Dermatomyositis">Dermatomyositis</a></h3>
                 <ul class="guide-list">
                     <li>Skin rash (violet or red) on face, eyelids, knuckles</li>
                     <li>Progressive muscle weakness (hips, thighs, shoulders)</li>
@@ -188,7 +198,7 @@
             <div class="about-section-block symptom-group">
                 <h2 id="gastrointestinal">Gastrointestinal</h2>
                 <p>The digestive system, including the liver.</p>
-                <h3 class="guide-condition"><a href="conditions.html?q=Celiac%20Disease">Celiac Disease</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Celiac%20Disease">Celiac Disease</a></h3>
                 <ul class="guide-list">
                     <li>Diarrhea</li>
                     <li>Fatigue</li>
@@ -198,7 +208,7 @@
                     <li>Nausea and vomiting</li>
                     <li>Constipation</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Crohn%27s%20Disease">Crohn&#x27;s Disease</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Crohn%27s%20Disease">Crohn&#x27;s Disease</a></h3>
                 <ul class="guide-list">
                     <li>Diarrhea</li>
                     <li>Fever</li>
@@ -208,7 +218,7 @@
                     <li>Mouth sores</li>
                     <li>Reduced appetite and weight loss</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Ulcerative%20Colitis">Ulcerative Colitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Ulcerative%20Colitis">Ulcerative Colitis</a></h3>
                 <ul class="guide-list">
                     <li>Diarrhea, often with blood or pus</li>
                     <li>Abdominal pain and cramping</li>
@@ -219,7 +229,7 @@
                     <li>Weight loss</li>
                     <li>Fatigue</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Autoimmune%20Hepatitis">Autoimmune Hepatitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Autoimmune%20Hepatitis">Autoimmune Hepatitis</a></h3>
                 <ul class="guide-list">
                     <li>Fatigue</li>
                     <li>Abdominal discomfort</li>
@@ -229,7 +239,7 @@
                     <li>Enlarged liver (hepatomegaly)</li>
                     <li>Abnormal blood vessels on the skin (spider angiomas)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Primary%20Biliary%20Cholangitis">Primary Biliary Cholangitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Primary%20Biliary%20Cholangitis">Primary Biliary Cholangitis</a></h3>
                 <ul class="guide-list">
                     <li>Fatigue</li>
                     <li>Itchy skin</li>
@@ -238,7 +248,7 @@
                     <li>Swelling of the feet and ankles</li>
                     <li>Darkening of the skin (hyperpigmentation)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Primary%20Sclerosing%20Cholangitis">Primary Sclerosing Cholangitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Primary%20Sclerosing%20Cholangitis">Primary Sclerosing Cholangitis</a></h3>
                 <ul class="guide-list">
                     <li>Fatigue</li>
                     <li>Itching</li>
@@ -246,7 +256,7 @@
                     <li>Abdominal pain</li>
                     <li>Fevers and chills</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Autoimmune%20Gastritis">Autoimmune Gastritis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Autoimmune%20Gastritis">Autoimmune Gastritis</a></h3>
                 <ul class="guide-list">
                     <li>Anemia symptoms (fatigue, weakness, pale skin)</li>
                     <li>Numbness or tingling in hands and feet</li>
@@ -257,14 +267,14 @@
             <div class="about-section-block symptom-group">
                 <h2 id="neurological">Neurological</h2>
                 <p>The brain, spinal cord and nerves.</p>
-                <h3 class="guide-condition"><a href="conditions.html?q=Multiple%20Sclerosis">Multiple Sclerosis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Multiple%20Sclerosis">Multiple Sclerosis</a></h3>
                 <ul class="guide-list">
                     <li>Numbness or weakness in one or more limbs</li>
                     <li>Electric-shock sensations that occur with certain neck movements</li>
                     <li>Tremor, lack of coordination or unsteady gait</li>
                     <li>Vision problems</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Myasthenia%20Gravis">Myasthenia Gravis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Myasthenia%20Gravis">Myasthenia Gravis</a></h3>
                 <ul class="guide-list">
                     <li>Drooping of one or both eyelids (ptosis)</li>
                     <li>Double vision (diplopia)</li>
@@ -272,21 +282,21 @@
                     <li>Difficulty swallowing</li>
                     <li>Weakness in arms, legs, neck and fingers</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Guillain-Barr%C3%A9%20Syndrome">Guillain-Barré Syndrome</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Guillain-Barr%C3%A9%20Syndrome">Guillain-Barré Syndrome</a></h3>
                 <ul class="guide-list">
                     <li>Prickling, pins and needles sensations in your fingers, toes, ankles or wrists</li>
                     <li>Weakness in your legs that spreads to your upper body</li>
                     <li>Unsteady walking or inability to walk</li>
                     <li>Difficulty with facial movements, including speaking, chewing or swallowing</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Chronic%20Inflammatory%20Demyelinating%20Polyneuropathy%20%28CIDP%29">Chronic Inflammatory Demyelinating Polyneuropathy (CIDP)</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Chronic%20Inflammatory%20Demyelinating%20Polyneuropathy%20%28CIDP%29">Chronic Inflammatory Demyelinating Polyneuropathy (CIDP)</a></h3>
                 <ul class="guide-list">
                     <li>Tingling or numbness (beginning in toes and fingers)</li>
                     <li>Weakness of the arms and legs</li>
                     <li>Loss of deep tendon reflexes (areflexia)</li>
                     <li>Fatigue</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Neuromyelitis%20Optica%20%28NMO%29">Neuromyelitis Optica (NMO)</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Neuromyelitis%20Optica%20%28NMO%29">Neuromyelitis Optica (NMO)</a></h3>
                 <ul class="guide-list">
                     <li>Pain in the eye</li>
                     <li>Vision loss</li>
@@ -294,7 +304,7 @@
                     <li>Bladder and bowel control problems</li>
                     <li>Uncontrollable vomiting and hiccups</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Autoimmune%20Encephalitis">Autoimmune Encephalitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Autoimmune%20Encephalitis">Autoimmune Encephalitis</a></h3>
                 <ul class="guide-list">
                     <li>Memory deficits</li>
                     <li>Seizures</li>
@@ -306,45 +316,45 @@
             <div class="about-section-block symptom-group">
                 <h2 id="dermatological">Dermatological</h2>
                 <p>The skin, hair and nails.</p>
-                <h3 class="guide-condition"><a href="conditions.html?q=Psoriasis">Psoriasis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Psoriasis">Psoriasis</a></h3>
                 <ul class="guide-list">
                     <li>Red patches of skin covered with thick, silvery scales</li>
                     <li>Dry, cracked skin that may bleed or itch</li>
                     <li>Itching, burning or soreness</li>
                     <li>Thickened, pitted or ridged nails</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Vitiligo">Vitiligo</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Vitiligo">Vitiligo</a></h3>
                 <ul class="guide-list">
                     <li>Patchy loss of skin color</li>
                     <li>Premature whitening or graying of the hair on your scalp, eyelashes, eyebrows or beard</li>
                     <li>Loss of color in the tissues that line the inside of the mouth and nose (mucous membranes)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Alopecia%20Areata">Alopecia Areata</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Alopecia%20Areata">Alopecia Areata</a></h3>
                 <ul class="guide-list">
                     <li>Small round patches of hair loss on the scalp</li>
                     <li>Exclamation mark hairs (hairs that get narrower at the bottom)</li>
                     <li>Pitting (tiny dents) in fingernails or toenails</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Pemphigus%20Vulgaris">Pemphigus Vulgaris</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Pemphigus%20Vulgaris">Pemphigus Vulgaris</a></h3>
                 <ul class="guide-list">
                     <li>Painful blisters that start in the mouth or skin areas</li>
                     <li>Skin blisters that burst easily, leaving raw sores</li>
                     <li>Crusting and oozing of sores</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Bullous%20Pemphigoid">Bullous Pemphigoid</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Bullous%20Pemphigoid">Bullous Pemphigoid</a></h3>
                 <ul class="guide-list">
                     <li>Itchy skin (pruritus) which can be severe</li>
                     <li>Large, tense blisters that don&#x27;t rupture easily</li>
                     <li>Reddish or hive-like rash before blisters appear</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Cutaneous%20Lupus">Cutaneous Lupus</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Cutaneous%20Lupus">Cutaneous Lupus</a></h3>
                 <ul class="guide-list">
                     <li>Red, scaly rash (often in sun-exposed areas)</li>
                     <li>Coin-shaped (discoid) lesions</li>
                     <li>Hair loss (alopecia)</li>
                     <li>Sun sensitivity</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Lichen%20Planus">Lichen Planus</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Lichen%20Planus">Lichen Planus</a></h3>
                 <ul class="guide-list">
                     <li>Purplish, flat-topped bumps, most often on the inner forearm, wrist or ankle</li>
                     <li>Itching</li>
@@ -355,7 +365,7 @@
             <div class="about-section-block symptom-group">
                 <h2 id="cardiovascular">Cardiovascular</h2>
                 <p>The heart and blood vessels.</p>
-                <h3 class="guide-condition"><a href="conditions.html?q=Giant%20Cell%20Arteritis">Giant Cell Arteritis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Giant%20Cell%20Arteritis">Giant Cell Arteritis</a></h3>
                 <ul class="guide-list">
                     <li>Persistent, severe head pain, usually in your temple area</li>
                     <li>Scalp tenderness</li>
@@ -363,7 +373,7 @@
                     <li>Fever and fatigue</li>
                     <li>Double vision or sudden permanent loss of vision in one eye</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Antiphospholipid%20Syndrome">Antiphospholipid Syndrome</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Antiphospholipid%20Syndrome">Antiphospholipid Syndrome</a></h3>
                 <ul class="guide-list">
                     <li>Blood clots in legs (DVT) or lungs (PE)</li>
                     <li>Repeated miscarriages or stillbirths</li>
@@ -371,7 +381,7 @@
                     <li>Transient ischemic attack (TIA)</li>
                     <li>Red rash with a lacy, net-like pattern (livedo reticularis)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Takayasu%20Arteritis">Takayasu Arteritis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Takayasu%20Arteritis">Takayasu Arteritis</a></h3>
                 <ul class="guide-list">
                     <li>Weak or absent pulse in the arms</li>
                     <li>Dizziness or lightheadedness</li>
@@ -379,7 +389,7 @@
                     <li>High blood pressure</li>
                     <li>Fatigue</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Polyarteritis%20Nodosa%20%28PAN%29">Polyarteritis Nodosa (PAN)</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Polyarteritis%20Nodosa%20%28PAN%29">Polyarteritis Nodosa (PAN)</a></h3>
                 <ul class="guide-list">
                     <li>Fatigue and fever</li>
                     <li>Muscle aches and joint pain</li>
@@ -387,7 +397,7 @@
                     <li>Numbness or tingling in extremities</li>
                     <li>Skin sores or tender lumps</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Vasculitis%20%28General%29">Vasculitis (General)</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Vasculitis%20%28General%29">Vasculitis (General)</a></h3>
                 <ul class="guide-list">
                     <li>Fever</li>
                     <li>Headache</li>
@@ -400,7 +410,7 @@
             <div class="about-section-block symptom-group">
                 <h2 id="ocular">Ocular</h2>
                 <p>The eyes.</p>
-                <h3 class="guide-condition"><a href="conditions.html?q=Uveitis">Uveitis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Uveitis">Uveitis</a></h3>
                 <ul class="guide-list">
                     <li>Eye redness</li>
                     <li>Eye pain</li>
@@ -409,21 +419,21 @@
                     <li>Dark, floating spots in your field of vision (floaters)</li>
                     <li>Decreased vision</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Optic%20Neuritis">Optic Neuritis</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Optic%20Neuritis">Optic Neuritis</a></h3>
                 <ul class="guide-list">
                     <li>Pain that worsens with eye movement</li>
                     <li>Temporary vision loss in one eye</li>
                     <li>Loss of color vision (colors appear washed out)</li>
                     <li>Flashing lights (photopsia)</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Autoimmune%20Retinopathy">Autoimmune Retinopathy</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Autoimmune%20Retinopathy">Autoimmune Retinopathy</a></h3>
                 <ul class="guide-list">
                     <li>Night blindness</li>
                     <li>Sensitivity to light (photophobia)</li>
                     <li>Shimmering, dancing lights in vision (photopsias)</li>
                     <li>Loss of peripheral or central vision</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Sj%C3%B6gren%E2%80%99s%20Syndrome%20%28Ocular%29">Sjögren’s Syndrome (Ocular)</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Sj%C3%B6gren%E2%80%99s%20Syndrome%20%28Ocular%29">Sjögren’s Syndrome (Ocular)</a></h3>
                 <ul class="guide-list">
                     <li>Gritty, burning, or stinging sensation in the eyes</li>
                     <li>Blurred vision</li>
@@ -431,7 +441,7 @@
                     <li>Sensitivity to light</li>
                     <li>Stringy mucous around the eyes</li>
                 </ul>
-                <h3 class="guide-condition"><a href="conditions.html?q=Ocular%20Cicatricial%20Pemphigoid">Ocular Cicatricial Pemphigoid</a></h3>
+                <h3 class="guide-condition"><a href="/conditions?q=Ocular%20Cicatricial%20Pemphigoid">Ocular Cicatricial Pemphigoid</a></h3>
                 <ul class="guide-list">
                     <li>Red eye (conjunctivitis) that doesn&#x27;t heal</li>
                     <li>Feeling of something in the eye</li>
@@ -444,38 +454,40 @@
     </section>
 
     <!-- Footer -->
+    </main>
+
     <footer>
         <div class="container">
             <div class="footer-content">
                 <div class="footer-column">
                     <h3>Conditions</h3>
                     <ul class="footer-links">
-                        <li><a href="conditions.html?q=Rheumatoid%20Arthritis">Rheumatoid Arthritis</a></li>
-                        <li><a href="conditions.html?q=Lupus">Lupus</a></li>
-                        <li><a href="conditions.html?q=Multiple%20Sclerosis">Multiple Sclerosis</a></li>
-                        <li><a href="conditions.html?q=Crohn">Crohn's Disease</a></li>
-                        <li><a href="conditions.html?q=Psoriasis">Psoriasis</a></li>
-                        <li><a href="conditions.html">All conditions</a></li>
+                        <li><a href="/conditions?q=Rheumatoid%20Arthritis">Rheumatoid Arthritis</a></li>
+                        <li><a href="/conditions?q=Lupus">Lupus</a></li>
+                        <li><a href="/conditions?q=Multiple%20Sclerosis">Multiple Sclerosis</a></li>
+                        <li><a href="/conditions?q=Crohn">Crohn's Disease</a></li>
+                        <li><a href="/conditions?q=Psoriasis">Psoriasis</a></li>
+                        <li><a href="/conditions">All conditions</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>Resources</h3>
                     <ul class="footer-links">
-                        <li><a href="symptoms-guide.html">Symptoms Guide</a></li>
-                        <li><a href="glossary.html">Glossary</a></li>
-                        <li><a href="resources.html#patient-advocacy">Patient Advocacy</a></li>
-                        <li><a href="resources.html#financial-aid">Financial Aid</a></li>
-                        <li><a href="resources.html#mental-health">Mental Health</a></li>
-                        <li><a href="resources.html#clinical-trials">Clinical Trials</a></li>
+                        <li><a href="/symptoms-guide">Symptoms Guide</a></li>
+                        <li><a href="/glossary">Glossary</a></li>
+                        <li><a href="/resources#patient-advocacy">Patient Advocacy</a></li>
+                        <li><a href="/resources#financial-aid">Financial Aid</a></li>
+                        <li><a href="/resources#mental-health">Mental Health</a></li>
+                        <li><a href="/resources#clinical-trials">Clinical Trials</a></li>
                     </ul>
                 </div>
                 <div class="footer-column">
                     <h3>About Us</h3>
                     <ul class="footer-links">
-                        <li><a href="about.html">Our Mission</a></li>
-                        <li><a href="editorial-policy.html">Editorial Policy</a></li>
-                        <li><a href="about.html#disclaimer">Medical Disclaimer</a></li>
-                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="/about">Our Mission</a></li>
+                        <li><a href="/editorial-policy">Editorial Policy</a></li>
+                        <li><a href="/about#disclaimer">Medical Disclaimer</a></li>
+                        <li><a href="/contact">Contact Us</a></li>
                     </ul>
                 </div>
             </div>
@@ -496,11 +508,11 @@
     </footer>
 
     <!-- Disease Detail Modal -->
-    <div class="modal-overlay" id="disease-modal">
+    <div class="modal-overlay" id="disease-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
         <div class="modal-container">
             <div class="modal-header">
                 <h2 id="modal-title">Condition Name</h2>
-                <button class="modal-close" id="modal-close"><i class="fas fa-times"></i></button>
+                <button class="modal-close" id="modal-close" type="button" aria-label="Close"><i class="fas fa-times"></i></button>
             </div>
             <div class="modal-body">
                 <!-- 1. One-sentence Summary -->
@@ -563,7 +575,7 @@
     </div>
 
     <!-- Scroll to Top Button -->
-    <button id="scroll-top" aria-label="Scroll to top">
+    <button id="scroll-top" type="button" aria-label="Scroll to top">
         <i class="fas fa-arrow-up"></i>
     </button>
 

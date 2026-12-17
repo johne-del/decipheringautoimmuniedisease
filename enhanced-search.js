@@ -10,9 +10,14 @@ const NORMALIZATION_MAP = {
     'belly pain': 'abdominal pain',
     'rash': 'skin rash',
     'ache': 'pain',
-    'aches': 'pain',
-    'joint pain': 'joint pain' // Ensure specific multi-word terms are preserved if needed
+    'aches': 'pain'
 };
+
+// True only on pages that have the condition grid (home + conditions).
+// Everywhere else, searching sends the visitor to the conditions page.
+const hasResultsGrid = () => !!document.getElementById('condition-grid');
+const goToConditions = (q) => { window.location.href = '/conditions?q=' + encodeURIComponent(q); };
+const escapeHtmlSafe = (str) => String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 class EnhancedSearch {
     constructor() {
@@ -40,7 +45,7 @@ class EnhancedSearch {
         });
 
         // Clear button
-        this.searchClear.addEventListener('click', () => {
+        if (this.searchClear) this.searchClear.addEventListener('click', () => {
             this.clearSearch();
         });
 
@@ -97,7 +102,7 @@ class EnhancedSearch {
 
     handleInput(value) {
         // Show/hide clear button
-        this.searchClear.style.display = value ? 'flex' : 'none';
+        if (this.searchClear) this.searchClear.style.display = value ? 'flex' : 'none';
 
         // Debounce
         clearTimeout(this.debounceTimer);
@@ -107,7 +112,7 @@ class EnhancedSearch {
             } else {
                 this.closeDropdown();
                 // Reset to all diseases if on listing page
-                if (typeof renderCards === 'function') {
+                if (hasResultsGrid() && typeof renderCards === 'function') {
                     renderCards(diseases);
                 }
             }
@@ -233,7 +238,7 @@ class EnhancedSearch {
 
         this.suggestions.forEach(group => {
             html += `<div class="suggestion-group">`;
-            html += `<div class="suggestion-group-label">${group.label}</div>`;
+            html += `<div class="suggestion-group-label">${escapeHtmlSafe(group.label)}</div>`;
 
             group.items.forEach((item, index) => {
                 html += `
@@ -241,8 +246,8 @@ class EnhancedSearch {
                          role="option" 
                          data-type="${item.type}"
                          data-index="${index}">
-                        <span class="suggestion-item-label">${item.label}</span>
-                        <span class="suggestion-item-sublabel">${item.sublabel}</span>
+                        <span class="suggestion-item-label">${escapeHtmlSafe(item.label)}</span>
+                        <span class="suggestion-item-sublabel">${escapeHtmlSafe(item.sublabel)}</span>
                     </div>
                 `;
             });
@@ -272,23 +277,21 @@ class EnhancedSearch {
         });
 
         if (type === 'condition') {
-            // Open modal if available, otherwise navigate
-            if (typeof openModal === 'function') {
+            // Open the detail modal when this page has one, otherwise go to the conditions page
+            if (typeof openModal === 'function' && document.getElementById('disease-modal')) {
                 openModal(data.name);
                 this.closeDropdown();
             } else {
-                const slug = data.name.toLowerCase().replace(/\s+/g, '-').replace(/[()]/g, '');
-                window.location.href = `/conditions/${slug}/`;
+                goToConditions(data.name);
             }
         } else if (type === 'symptom' || type === 'category') {
-            // Filter grid or navigate
-            if (typeof performSearch === 'function') {
+            if (hasResultsGrid() && typeof performSearch === 'function') {
                 this.searchInput.value = label;
                 performSearch(label);
                 if (typeof scrollToResults === 'function') scrollToResults();
                 this.closeDropdown();
             } else {
-                window.location.href = `/conditions/?q=${encodeURIComponent(label)}`;
+                goToConditions(label);
             }
         }
     }
@@ -312,11 +315,13 @@ class EnhancedSearch {
                 this.selectSuggestion(items[this.currentFocus]);
             } else if (this.searchInput.value.trim()) {
                 // Run current search
-                if (typeof performSearch === 'function') {
+                if (hasResultsGrid() && typeof performSearch === 'function') {
                     performSearch(this.searchInput.value);
                     if (typeof scrollToResults === 'function') scrollToResults();
+                    this.closeDropdown();
+                } else {
+                    goToConditions(this.searchInput.value.trim());
                 }
-                this.closeDropdown();
             }
         } else if (e.key === 'Escape') {
             if (!this.searchDropdown.hidden) {
@@ -353,11 +358,11 @@ class EnhancedSearch {
 
     clearSearch() {
         this.searchInput.value = '';
-        this.searchClear.style.display = 'none';
+        if (this.searchClear) this.searchClear.style.display = 'none';
         this.closeDropdown();
 
         // Reset grid if on listing page
-        if (typeof renderCards === 'function') {
+        if (hasResultsGrid() && typeof renderCards === 'function') {
             renderCards(diseases);
         }
     }
@@ -365,8 +370,9 @@ class EnhancedSearch {
     checkUrlParams() {
         const params = new URLSearchParams(window.location.search);
         const query = params.get('q');
-        if (query && typeof performSearch === 'function') {
+        if (query && hasResultsGrid() && typeof performSearch === 'function') {
             this.searchInput.value = query;
+            if (this.searchClear) this.searchClear.style.display = 'flex';
             performSearch(query);
         }
     }
